@@ -7,6 +7,17 @@
 namespace okami {
 namespace time {
 
+// Constexpr helper to convert year/month/day to days since epoch
+constexpr int ymd_to_days_constexpr(int year, int month, int day) {
+    // Algorithm based on civil calendar
+    year -= (month <= 2) ? 1 : 0;
+    const int era = (year >= 0 ? year : year - 399) / 400;
+    const int yoe = year - era * 400;
+    const int doy = (153 * (month + (month > 2 ? -3 : 9)) + 2) / 5 + day - 1;
+    const int doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    return era * 146097 + doe - 719468;
+}
+
 /**
  * @brief A date class that stores days from epoch (January 1, 1970)
  */
@@ -31,7 +42,8 @@ public:
      * @param month Month (1-12)
      * @param day Day of month (1-31)
      */
-    date(int year, int month, int day);
+    constexpr date(int year, int month, int day) 
+        : m_counter(ymd_to_days_constexpr(year, month, day)) {}
 
     /**
      * @brief Get the number of days since epoch

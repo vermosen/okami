@@ -45,10 +45,6 @@ static void days_to_ymd(int days, int& year, int& month, int& day) {
     year += (month <= 2) ? 1 : 0;
 }
 
-date::date(int year, int month, int day) 
-    : m_counter(ymd_to_days(year, month, day)) {
-}
-
 void date::to_ymd(int& year, int& month, int& day) const {
     days_to_ymd(m_counter, year, month, day);
 }

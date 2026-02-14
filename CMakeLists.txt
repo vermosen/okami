@@ -28,20 +28,11 @@ FetchContent_Declare(
 set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googlebenchmark)
 
-# Fetch Abseil
-FetchContent_Declare(
-  abseil
-  GIT_REPOSITORY https://github.com/abseil/abseil-cpp.git
-  GIT_TAG        20260107.0
-)
-set(ABSL_PROPAGATE_CXX_STD ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(abseil)
-
-# Fetch Eigen
+# Fetch Eigen (use 3.4.x for Ceres compatibility)
 FetchContent_Declare(
   eigen
   GIT_REPOSITORY https://gitlab.com/libeigen/eigen.git
-  GIT_TAG        5.0.1
+  GIT_TAG        3.4.0
 )
 set(EIGEN_BUILD_DOC OFF CACHE BOOL "" FORCE)
 set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
@@ -59,6 +50,7 @@ set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(BUILD_BENCHMARKS OFF CACHE BOOL "" FORCE)
 set(MINIGLOG ON CACHE BOOL "" FORCE)
 set(GFLAGS OFF CACHE BOOL "" FORCE)
+set(PROVIDE_UNINSTALL_TARGET OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(ceres)
 
 include_directories(src)
@@ -69,4 +61,5 @@ add_subdirectory(benchmarks)
 
 # Add tests
 enable_testing()
+add_subdirectory(tests/time)
 add_subdirectory(tests/ceres)

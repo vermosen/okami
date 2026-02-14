@@ -3,6 +3,6 @@
 #ifndef OKAMI_OKAMI_H
 #define OKAMI_OKAMI_H
 
-#include <okami/
+#include <okami/time/all.h>
 
 #endif
